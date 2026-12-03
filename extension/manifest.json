@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Claude + ChatGPT Web TTS Reader",
+  "version": "1.0.2",
+  "description": "Reads newly rendered Claude.ai and ChatGPT responses through a local TTS API.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Claude + ChatGPT TTS Reader",
+    "default_popup": "popup.html"
+  }
+}
