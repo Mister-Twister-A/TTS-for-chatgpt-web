@@ -29,8 +29,6 @@
   };
 
   function assistantNodes() {
-    // ChatGPT's current response structure.
-    // Each response has a DilRenderer inside its message container.
     if (
       location.hostname === 'chatgpt.com' ||
       location.hostname === 'chat.openai.com'
@@ -43,7 +41,6 @@
 
       if (containers.length) return containers;
 
-      // Fallback: locate the renderer and walk up to its message container.
       const renderers = [
         ...document.querySelectorAll('main [class*="DilRenderer"]')
       ];
@@ -55,7 +52,6 @@
       if (found.length) return [...new Set(found)];
     }
 
-    // Claude and other supported layouts.
     for (const selector of SELECTORS) {
       const found = [...document.querySelectorAll(selector)];
       if (found.length) return found;
